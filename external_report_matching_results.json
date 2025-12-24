@@ -1,0 +1,139 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-24T14:31:02.294732",
+    "source_file": "synthetic_external_report.csv",
+    "reference_file": "synthetic_reference_indicators.csv",
+    "embedding_model": "gemini-embedding-001",
+    "similarity_threshold": 0.75
+  },
+  "statistics": {
+    "total": 11,
+    "matched": 8,
+    "new_created": 3,
+    "high_confidence": 2,
+    "medium_confidence": 6
+  },
+  "results": [
+    {
+      "index": 1,
+      "external_label": "Person responsible for ESG strategy",
+      "external_type": "text",
+      "external_unit": null,
+      "context": "Name of the individual overseeing sustainability initiatives.",
+      "matched": true,
+      "reference_id": 2,
+      "confidence": 0.78,
+      "reasoning": "Match found (score: 0.78). Semantic similarity: 0.83, Lexical similarity: 0.74"
+    },
+    {
+      "index": 2,
+      "external_label": "Overall revenue generated during the year",
+      "external_type": "decimal",
+      "external_unit": "EUR",
+      "context": "Includes all operational income streams.",
+      "matched": false,
+      "reference_id": 15,
+      "confidence": null,
+      "reasoning": "New indicator created. No sufficiently similar indicator found (best similarity: 0.76, threshold: 0.75)"
+    },
+    {
+      "index": 3,
+      "external_label": "Total number of employees who left the organization",
+      "external_type": "integer",
+      "external_unit": "employees",
+      "context": "Departures during the reporting period.",
+      "matched": true,
+      "reference_id": 6,
+      "confidence": 0.85,
+      "reasoning": "Match found (score: 0.85). Semantic similarity: 0.85, Lexical similarity: 0.80, Unit match"
+    },
+    {
+      "index": 4,
+      "external_label": "Employees hired during the year",
+      "external_type": "integer",
+      "external_unit": "employees",
+      "context": "New staff recruited in the reporting year.",
+      "matched": true,
+      "reference_id": 7,
+      "confidence": 0.83,
+      "reasoning": "Match found (score: 0.83). Semantic similarity: 0.84, Lexical similarity: 0.76, Unit match"
+    },
+    {
+      "index": 5,
+      "external_label": "Share of women in the workforce",
+      "external_type": "percentage",
+      "external_unit": "%",
+      "context": "Proportion of female employees.",
+      "matched": false,
+      "reference_id": 16,
+      "confidence": null,
+      "reasoning": "New indicator created. No sufficiently similar indicator found (best similarity: 0.75, threshold: 0.75)"
+    },
+    {
+      "index": 6,
+      "external_label": "Existence of a diversity and inclusion policy",
+      "external_type": "yes_no",
+      "external_unit": null,
+      "context": "Whether a formal D&I policy is in place.",
+      "matched": true,
+      "reference_id": 9,
+      "confidence": 0.78,
+      "reasoning": "Match found (score: 0.78). Semantic similarity: 0.88, Lexical similarity: 0.51"
+    },
+    {
+      "index": 7,
+      "external_label": "Total training hours delivered to employees",
+      "external_type": "decimal",
+      "external_unit": "hours",
+      "context": "Sum of all training hours completed.",
+      "matched": true,
+      "reference_id": 10,
+      "confidence": 0.89,
+      "reasoning": "Match found (score: 0.89). Semantic similarity: 0.92, Lexical similarity: 0.73, Unit match"
+    },
+    {
+      "index": 8,
+      "external_label": "Training budget as a percentage of payroll",
+      "external_type": "percentage",
+      "external_unit": "%",
+      "context": "Ratio of training spend over payroll.",
+      "matched": true,
+      "reference_id": 11,
+      "confidence": 0.81,
+      "reasoning": "Match found (score: 0.81). Semantic similarity: 0.86, Lexical similarity: 0.49, Unit match"
+    },
+    {
+      "index": 9,
+      "external_label": "Total number of employees (FTE)",
+      "external_type": "decimal",
+      "external_unit": "FTE",
+      "context": "Workforce expressed in full-time equivalents.",
+      "matched": true,
+      "reference_id": 12,
+      "confidence": 0.8,
+      "reasoning": "Match found (score: 0.80). Semantic similarity: 0.82, Lexical similarity: 0.65, Unit match"
+    },
+    {
+      "index": 10,
+      "external_label": "Average employee salary",
+      "external_type": "decimal",
+      "external_unit": "EUR",
+      "context": "Mean gross annual salary of employees.",
+      "matched": true,
+      "reference_id": 13,
+      "confidence": 0.77,
+      "reasoning": "Match found (score: 0.77). Semantic similarity: 0.79, Lexical similarity: 0.61, Unit match"
+    },
+    {
+      "index": 11,
+      "external_label": "Carbon emissions from operations",
+      "external_type": "decimal",
+      "external_unit": "tons CO2",
+      "context": "Environmental indicator not present in reference catalog.",
+      "matched": false,
+      "reference_id": 17,
+      "confidence": null,
+      "reasoning": "New indicator created. No sufficiently similar indicator found (best similarity: 0.58, threshold: 0.75)"
+    }
+  ]
+}

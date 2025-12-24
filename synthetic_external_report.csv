@@ -1,0 +1,12 @@
+label,type,unit,context
+Person responsible for ESG strategy,text,,Name of the individual overseeing sustainability initiatives.
+Overall revenue generated during the year,decimal,EUR,Includes all operational income streams.
+Total number of employees who left the organization,integer,employees,Departures during the reporting period.
+Employees hired during the year,integer,employees,New staff recruited in the reporting year.
+Share of women in the workforce,percentage,%,Proportion of female employees.
+Existence of a diversity and inclusion policy,yes_no,,Whether a formal D&I policy is in place.
+Total training hours delivered to employees,decimal,hours,Sum of all training hours completed.
+Training budget as a percentage of payroll,percentage,%,Ratio of training spend over payroll.
+Total number of employees (FTE),decimal,FTE,Workforce expressed in full-time equivalents.
+Average employee salary,decimal,EUR,Mean gross annual salary of employees.
+Carbon emissions from operations,decimal,tons CO2,Environmental indicator not present in reference catalog.

@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic
+pandas
+numpy
+google-genai
+supabase
+python-dotenv
+aiofiles
