@@ -1,8 +1,7 @@
 # Cominty Indicator Matching API
 
  **Goal:** Automatically align external indicator reports (e.g., from auditors or partners) 
-with a canonical reference catalog — despite paraphrasing, unit mismatches, or granularity differences — 
-using semantic embeddings + rule-based validation.
+with a canonical reference catalog  despite paraphrasing, unit mismatches, or granularity differences using semantic embeddings + rule-based validation.
 
 ---
 
