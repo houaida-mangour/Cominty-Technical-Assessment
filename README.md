@@ -14,7 +14,11 @@ cd Cominty-Technical-Assessment
 
 # 2. Configure credentials
 create .env
-# → Edit .env with Supabase & Gemini API keys
+# → Edit .env with Supabase & Gemini API keys:
+      #SUPABASE_URL=...
+      #SUPABASE_KEY=...
+      #GEMINI_API_KEY=...
+
 
 # 3. Launch
 docker-compose up --build
@@ -26,7 +30,7 @@ docker exec -it cominty-indicator-matcher python process_external_report.py
 ```
 # Architecture & Design Overview
 
-# 1️⃣ System Architecture
+## 1️⃣ System Architecture
 
 This project implements a FastAPI-based microservice for aligning external business indicators (ESG, HR, finance) with a canonical reference catalog.
 
@@ -50,7 +54,7 @@ This project implements a FastAPI-based microservice for aligning external busin
 
   Scalable: Supabase vector storage can handle millions of embeddings efficiently.
 
-# 2️⃣ Tool Choices & Rationale
+## 2️⃣ Tool Choices & Rationale
 | Component        | Choice                                   | Reason                                                                                                          |
 | ---------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | API Framework    | **FastAPI**                              | High-performance async framework, automatic Swagger/OpenAPI docs, easy to deploy                                |
@@ -66,7 +70,7 @@ This project implements a FastAPI-based microservice for aligning external busin
 
 
 
-# 3️⃣ Similarity Logic & Threshold
+## 3️⃣ Similarity Logic & Threshold
 The matching algorithm combines multiple signals:
 
 1. ***Type Filtering (Hard Constraint):***
@@ -97,7 +101,7 @@ If multiple candidates have similar scores (within 0.02), the lowest reference_i
 * Confidence scores and reasoning provided for every external indicator.
 * Supports batch processing of CSVs with structured JSON results.
 
-# 4️⃣ Data Management & Supabase Integration
+## 4️⃣ Data Management & Supabase Integration
 
 The reference indicator catalog is stored in Supabase using PostgreSQL with the pgvector extension.
 
@@ -109,7 +113,7 @@ Semantic search is performed via a PostgreSQL RPC function that computes vector 
 
 When no sufficiently similar indicator is found, a new reference indicator is created, embedded, and persisted in Supabase, allowing the system to improve over time.
 
-# 5️⃣ Batch Processing & JSON Reporting
+## 5️⃣ Batch Processing & JSON Reporting
 The system includes an asynchronous batch processor for external CSV reports:
 * Loads external indicators.
 * Computes embeddings and queries the reference vector store.
@@ -119,3 +123,27 @@ The system includes an asynchronous batch processor for external CSV reports:
   * Statistics (total processed, matched, new created, confidence levels)
   * Detailed results for each external indicator (match status, reference id, confidence, reasoning)
 
+
+## 📁 Project Structure
+
+```bash
+.
+├── app/
+│   ├── __init__.py
+│   ├── main.py                    # FastAPI application & API endpoints
+│   ├── models.py                  # Pydantic data models (request/response schemas)
+│   ├── data_loader.py             # CSV loading & preprocessing logic
+│   ├── vector_store.py            # Supabase integration & vector similarity search
+│   └── matcher.py                 # Multi-stage matching logic & decision engine
+│
+├── supabase/
+│   └── migrations/
+│       └── 001_create_indicators_table.sql
+│
+├── synthetic_reference_indicators.csv
+├── synthetic_external_report.csv
+│
+├── requirements.txt
+├── Dockerfile
+├── docker-compose.yml
+└── README.md
