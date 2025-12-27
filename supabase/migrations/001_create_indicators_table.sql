@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS reference_indicators (
     unit TEXT,
     definition TEXT NOT NULL,
     combined_text TEXT NOT NULL,
-    embedding vector(1536),  -- 1536 dimensions for Gemini embedding-001
+    embedding vector(1536), 
     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
@@ -62,8 +62,7 @@ BEGIN
         1 - (ri.embedding <=> query_embedding) AS similarity
     FROM reference_indicators ri
     WHERE
-        (unit_filter IS NULL OR ri.unit = unit_filter)
-        AND (type_filter IS NULL OR ri.type = type_filter)
+        (type_filter IS NULL OR ri.type = type_filter)
         AND (1 - (ri.embedding <=> query_embedding)) >= match_threshold
     ORDER BY ri.embedding <=> query_embedding
     LIMIT match_count;
