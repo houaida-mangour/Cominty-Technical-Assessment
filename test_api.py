@@ -1,7 +1,3 @@
-#!/usr/bin/env python3
-"""
-Simple test script for the Cominty Indicator Matching API
-"""
 import requests
 import json
 from typing import Dict, Any

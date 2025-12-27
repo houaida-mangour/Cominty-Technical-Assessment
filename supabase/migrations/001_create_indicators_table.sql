@@ -86,7 +86,3 @@ CREATE TRIGGER update_reference_indicators_updated_at
     FOR EACH ROW
     EXECUTE FUNCTION update_updated_at_column();
 
--- Add comment to table
-COMMENT ON TABLE reference_indicators IS 'Stores reference indicators with vector embeddings for semantic similarity search';
-COMMENT ON COLUMN reference_indicators.embedding IS 'Vector embedding (1536 dimensions) generated using Gemini embedding-001 model';
-COMMENT ON FUNCTION match_indicators IS 'Performs vector similarity search on indicators with optional type and/or unit filtering';
